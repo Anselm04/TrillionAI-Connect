@@ -1,5 +1,6 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { authorize, can, manifests, type ServiceKey } from "./config.js";
+import { authorize, can, manifests } from "./config.js";
+import type { ServiceKey } from "./contracts.js";
 import { listGithubRepositories, ProviderError } from "./github.js";
 import type { GithubConnection } from "./contracts.js";
 export type Dependencies = { keys: ServiceKey[]; connections: GithubConnection[]; env?: NodeJS.ProcessEnv; http?: typeof fetch };
