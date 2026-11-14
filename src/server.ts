@@ -1,0 +1,11 @@
+import { createConnectServer } from "./app.js";
+import { loadConfig } from "./config.js";
+const config=loadConfig();
+const rawPort=process.env.CONNECT_PORT ?? "8787";
+const port=Number(rawPort);
+if(!Number.isInteger(port)||port<1||port>65535) throw new Error("Invalid CONNECT_PORT");
+const server=createConnectServer(config);
+server.requestTimeout=15000;
+server.headersTimeout=10000;
+server.listen(port,"127.0.0.1",()=>console.log(`TrillionAI Connect listening on localhost port ${port}`));
+for(const signal of ["SIGINT","SIGTERM"] as const) process.on(signal,()=>server.close(()=>process.exit(0)));
